@@ -19,7 +19,7 @@ Purely written in Angular 8 and designed by hand.
 
 ##### 1. Include ngxToastIt as a dependency in your desired module:
   ```javascript
-  import {ToastItModule} from 'ngx-toast-it';
+  import {ToastItModule} from '@hangar42/ngx-toast-it';
   ...
   imports: [
     ToastItModule,
@@ -34,7 +34,7 @@ Purely written in Angular 8 and designed by hand.
 
 ##### 3. (Optional) Setup Config
  ```javascript
-  import {ToastConfig, ToastPosition} from 'ngx-toast-it';
+  import {ToastConfig, ToastPosition} from '@hangar42/ngx-toast-it';
   ...
   public toastConfig: ToastConfig = {
       position?: ToastPosition.topRight,
@@ -49,7 +49,7 @@ Purely written in Angular 8 and designed by hand.
 
 ##### 4. Create and fire Toast
   ```javascript
-  import {Toast, ToastType} from 'ngx-toast-it';
+  import {Toast, ToastType} from '@hangar42/ngx-toast-it';
   ...
   public toast: Toast = {
       type: ToastType.success,
