@@ -1,0 +1,82 @@
+name: Publish npm package
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --legacy-peer-deps --ignore-scripts
+      - run: npm run build:library
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+      - name: Verify and pack the library
+        run: |
+          node -e "const src = require('./projects/ngx-toast-it/package.json'); const dist = require('./dist/ngx-toast-it/package.json'); if (dist.name !== '@hangar42/ngx-toast-it' || src.version !== dist.version) process.exit(1);"
+          mkdir -p release
+          npm pack ./dist/ngx-toast-it --pack-destination release --ignore-scripts
+          cp dist/ngx-toast-it/package.json release/package.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-package
+          path: release/
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          name: npm-package
+          path: release
+      - name: Check that the release version advances latest
+        id: version
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const { name, version } = JSON.parse(fs.readFileSync('release/package.json'));
+          const parse = (value) => {
+            if (typeof value !== 'string' || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(value)) {
+              throw new Error('Expected a stable npm version, received: ' + value);
+            }
+            return value.split('.').map(BigInt);
+          };
+          const current = parse(version);
+          if (name !== '@hangar42/ngx-toast-it') throw new Error('Unexpected package name: ' + name);
+          const response = await fetch('https://registry.npmjs.org/' + encodeURIComponent(name), { signal: AbortSignal.timeout(30_000) });
+          if (!response.ok) throw new Error('Unable to verify package metadata: HTTP ' + response.status);
+          const metadata = await response.json();
+          if (!metadata.versions || !metadata['dist-tags']?.latest) throw new Error('Incomplete npm package metadata');
+          if (Object.hasOwn(metadata.versions, version)) {
+            console.log(name + '@' + version + ' is already published; skipping.');
+            process.exit(0);
+          }
+          const latest = parse(metadata['dist-tags'].latest);
+          const index = current.findIndex((part, i) => part !== latest[i]);
+          if (index < 0 || current[index] < latest[index]) throw new Error('The package version must advance the npm latest dist-tag.');
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, 'publish=true\n');
+          JS
+      - name: Publish using npm Trusted Publishing
+        if: steps.version.outputs.publish == 'true'
+        run: npm publish release/*.tgz --access public --ignore-scripts
