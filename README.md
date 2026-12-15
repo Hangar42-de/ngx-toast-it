@@ -86,3 +86,7 @@ GPLv3 [Link](https://github.com/Hangar42-de/ngx-toast-it/blob/master/LICENSE/)
 Work on `dev` and bump the version in `projects/ngx-toast-it/package.json` for a release. A push or merge to `master` builds and packs the library, then publishes a new stable version to npm. An existing version is skipped; a version older than npm's `latest` fails rather than moving the tag backwards. The demo is never published.
 
 Configure the existing `@hangar42/ngx-toast-it` package on npm under **Settings → Trusted Publisher → GitHub Actions**: organization `Hangar42-de`, repository `ngx-toast-it`, workflow filename `publish.yml`, environment blank. Allow **npm publish** for the publisher. The workflow uses a GitHub-hosted runner and OIDC; no `NPM_TOKEN` is needed.
+
+### Development dependency security
+
+The Angular 8 workspace uses a patched `tar` 8.x for build tooling (not a dependency of the published package). Use Node.js 24 and npm 11 for the workspace. The legacy Angular CLI's archive-based dependency management commands (such as `ng add` and `ng update`) are not supported with this toolchain; manage dependencies via npm. This is not a general update of the Angular 8 toolchain.
