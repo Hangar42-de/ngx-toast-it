@@ -19,10 +19,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: npm ci --legacy-peer-deps --ignore-scripts
-      - run: npm run build:library
-        env:
-          NODE_OPTIONS: --openssl-legacy-provider
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test
       - name: Verify and pack the library
         run: |
           node -e "const src = require('./projects/ngx-toast-it/package.json'); const dist = require('./dist/ngx-toast-it/package.json'); if (dist.name !== '@hangar42/ngx-toast-it' || src.version !== dist.version) process.exit(1);"

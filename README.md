@@ -1,7 +1,7 @@
 # ngxToastIt
 
 ngxToastIt is a simple and lightweight Angular module providing Toasts for your application.
-Purely written in Angular 8 and designed by hand.
+Designed by hand. Version 2.x targets Angular 22.3+ and ngx-injector 1.x.
 
 **Just have a look at the [Demo](https://hangar42-de.github.io/ngx-toast-it/)**
 
@@ -37,9 +37,9 @@ Purely written in Angular 8 and designed by hand.
   import {ToastConfig, ToastPosition} from '@hangar42/ngx-toast-it';
   ...
   public toastConfig: ToastConfig = {
-      position?: ToastPosition.topRight,
-      groupingThreshold?: 5,
-      progressBarEnabled?: true
+      position: ToastPosition.topRight,
+      groupingThreshold: 5,
+      progressBarEnabled: true
   };
   
   public someFunction(){
@@ -54,9 +54,9 @@ Purely written in Angular 8 and designed by hand.
   public toast: Toast = {
       type: ToastType.success,
       heading: 'Great',
-      subheading?: 'You found the Toast Component',
+      subheading: 'You found the Toast Component',
       message: 'Let us know what you like about it',
-      timeout?: 0
+      timeout: 0
     };
   ...
   public someFunction(){
@@ -68,9 +68,9 @@ Purely written in Angular 8 and designed by hand.
 ## Development
 
 * Clone the repo or [download](https://github.com/Hangar42-de/ngx-toast-it/archive/master.zip) it
-* Install dependencies: ``npm install``
+* Install dependencies: ``npm ci``
 * Run ``npm run build:library``
-* Run ``ng serve``
+* Run ``npm start``
 
 ## License
 
@@ -87,6 +87,10 @@ Work on `dev` and bump the version in `projects/ngx-toast-it/package.json` for a
 
 Configure the existing `@hangar42/ngx-toast-it` package on npm under **Settings → Trusted Publisher → GitHub Actions**: organization `Hangar42-de`, repository `ngx-toast-it`, workflow filename `publish.yml`, environment blank. Allow **npm publish** for the publisher. The workflow uses a GitHub-hosted runner and OIDC; no `NPM_TOKEN` is needed.
 
-### Development dependency security
+### Angular 22 development and compatibility
 
-The Angular 8 workspace uses a patched `tar` 8.x for build tooling (not a dependency of the published package). Use Node.js 24 and npm 11 for the workspace. The legacy Angular CLI's archive-based dependency management commands (such as `ng add` and `ng update`) are not supported with this toolchain; manage dependencies via npm. This is not a general update of the Angular 8 toolchain.
+Use Node 24 (>=24.15) and TypeScript 6.0. Version 2.x targets Angular 22.3+ and uses the published @hangar42/ngx-injector 1.x as a normal semver peer. The workspace pins the tested registry release 1.0.0.
+
+Verification: `npm ci --ignore-scripts`, `npm run build`, `npm test -- --coverage`, `bash scripts/verify-packed-consumer.sh`, `npm audit`. The independent consumer installs the packed toast tarball and the registry injector, without workspace paths.
+
+The existing public Toast/ToastConfig models, enum values, ToastItService method signatures and writable RxJS subjects remain available. Existing deleteToast/resetToasts no-op semantics remain unchanged.

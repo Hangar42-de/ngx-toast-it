@@ -10,16 +10,9 @@ import {InjectorService, NgxInjectorModule} from '@hangar42/ngx-injector';
 
 
 @NgModule({
-  declarations: [
-    ToastComponent,
-    ToastContainerComponent,
-    ProgressBarComponent
-  ],
-  entryComponents: [
-    ToastContainerComponent
-  ],
   providers: [ToastItService],
   imports: [
+    ToastComponent, ToastContainerComponent, ProgressBarComponent,
     CommonModule,
     BrowserAnimationsModule,
     FontAwesomeModule,

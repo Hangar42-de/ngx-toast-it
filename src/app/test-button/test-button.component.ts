@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {ToastItService, Toast, ToastConfig, ToastPosition, ToastType} from 'ngx-toast-it';
 
 @Component({
+  standalone: false,
   selector: 'app-test-button',
   templateUrl: './test-button.component.html',
   styleUrls: ['./test-button.component.scss']
