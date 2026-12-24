@@ -1,7 +1,7 @@
 # ngxToastIt
 
 ngxToastIt is a simple and lightweight Angular module providing Toasts for your application.
-Designed by hand. This migration branch targets Angular 22.3+; npm latest remains the legacy 1.x release.
+Designed by hand. Version 2.x targets Angular 22.3+ and ngx-injector 1.x.
 
 **Just have a look at the [Demo](https://hangar42-de.github.io/ngx-toast-it/)**
 

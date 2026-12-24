@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-root=$PWD
 npm run build
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 npm pack ./dist/ngx-toast-it --pack-destination "$work" >/dev/null
-cp vendor/hangar42-ngx-injector-1.0.0-beta.0.tgz "$work/"
 cp -r src "$work/"
 cp tsconfig.app.json "$work/"
 WORK="$work" node --input-type=module <<'JS'
@@ -15,8 +13,9 @@ const w=process.env.WORK;
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const write=(p,x)=>fs.writeFileSync(w+'/'+p,JSON.stringify(x,null,2));
 const p=read('package.json');p.name='toast-packed-consumer';
-p.dependencies['@hangar42/ngx-toast-it']='file:hangar42-ngx-toast-it-2.0.0-beta.0.tgz';
-p.dependencies['@hangar42/ngx-injector']='file:hangar42-ngx-injector-1.0.0-beta.0.tgz';
+const toast = read('projects/ngx-toast-it/package.json');
+p.dependencies['@hangar42/ngx-toast-it']='file:hangar42-ngx-toast-it-'+toast.version+'.tgz';
+// Inherit the actual registry injector version from the workspace manifest.
 p.scripts={build:'ng build toast-module'};write('package.json',p);
 const a=read('angular.json');delete a.projects['ngx-toast-it'];
 a.projects['toast-module'].architect.test={builder:'@angular/build:unit-test',options:{tsConfig:'tsconfig.spec.json',runner:'vitest',runnerConfig:false,polyfills:['zone.js','zone.js/testing']}};write('angular.json',a);

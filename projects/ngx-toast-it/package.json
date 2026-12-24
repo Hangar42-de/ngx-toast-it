@@ -1,6 +1,6 @@
 {
   "name": "@hangar42/ngx-toast-it",
-  "version": "2.0.0-beta.0",
+  "version": "2.0.0",
   "private": false,
   "homepage": "https://hangar42.de",
   "repository": {
@@ -25,7 +25,7 @@
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "7.3.1",
     "rxjs": "^7.8.2",
-    "@hangar42/ngx-injector": "^1.0.0-beta.0",
+    "@hangar42/ngx-injector": "^1.0.0",
     "@angular/platform-browser": "^22.3.0"
   },
   "dependencies": {
