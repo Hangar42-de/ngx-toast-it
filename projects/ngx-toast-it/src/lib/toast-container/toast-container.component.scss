@@ -1,4 +1,4 @@
-@import "../general/styles";
+@use "../general/styles" as *;
 
 .toast-container {
   position: absolute;

@@ -8,14 +8,14 @@
 
       <div class="toast_content">
         <h5>{{ toast.heading }}</h5>
-        <h6 *ngIf="toast.subheading"> - {{ toast.subheading }}</h6>
+        @if (toast.subheading) { <h6> - {{ toast.subheading }}</h6> }
         <p>{{ toast.message }}</p>
       </div>
     </div>
 
-    <lib-progress-bar *ngIf="config.progressBarEnabled" [duration]="toast.timeout"></lib-progress-bar>
+    @if (config.progressBarEnabled) { <lib-progress-bar [duration]="toast.timeout"></lib-progress-bar> }
   </div>
 
-  <span class="toast__count" *ngIf="toastCount">{{toastCount}}</span>
+  @if (toastCount) { <span class="toast__count">{{toastCount}}</span> }
 
 </div>
