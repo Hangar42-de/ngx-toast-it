@@ -1,7 +1,7 @@
 # ngxToastIt
 
 ngxToastIt is a simple and lightweight Angular module providing Toasts for your application.
-Purely written in Angular 8 and designed by hand.
+Designed by hand. This migration branch targets Angular 22.3+; npm latest remains the legacy 1.x release.
 
 **Just have a look at the [Demo](https://hangar42-de.github.io/ngx-toast-it/)**
 
@@ -37,9 +37,9 @@ Purely written in Angular 8 and designed by hand.
   import {ToastConfig, ToastPosition} from '@hangar42/ngx-toast-it';
   ...
   public toastConfig: ToastConfig = {
-      position?: ToastPosition.topRight,
-      groupingThreshold?: 5,
-      progressBarEnabled?: true
+      position: ToastPosition.topRight,
+      groupingThreshold: 5,
+      progressBarEnabled: true
   };
   
   public someFunction(){
@@ -54,9 +54,9 @@ Purely written in Angular 8 and designed by hand.
   public toast: Toast = {
       type: ToastType.success,
       heading: 'Great',
-      subheading?: 'You found the Toast Component',
+      subheading: 'You found the Toast Component',
       message: 'Let us know what you like about it',
-      timeout?: 0
+      timeout: 0
     };
   ...
   public someFunction(){
@@ -68,9 +68,9 @@ Purely written in Angular 8 and designed by hand.
 ## Development
 
 * Clone the repo or [download](https://github.com/Hangar42-de/ngx-toast-it/archive/master.zip) it
-* Install dependencies: ``npm install``
+* Install dependencies: ``npm ci``
 * Run ``npm run build:library``
-* Run ``ng serve``
+* Run ``npm start``
 
 ## License
 
